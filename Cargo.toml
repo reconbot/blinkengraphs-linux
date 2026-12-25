@@ -1,0 +1,23 @@
+[package]
+name = "blinkengraphs"
+version = "0.1.0" # x-release-please-version
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+cli = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+config = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+engine = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+meters = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+model = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+probe = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
+panic = "abort"
