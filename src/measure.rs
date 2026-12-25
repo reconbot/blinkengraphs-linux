@@ -56,11 +56,17 @@ impl Measurement {
         let start = Instant::now();
         loop {
             thread::sleep(Duration::from_millis(100));
-            let s = self.shared();
             let ran = start.elapsed();
-            if ran >= LONGEST || ran >= MEASURE && settled(&s.findings, &s.walk) {
-                drop(s);
-                return self.status();
+            if ran < MEASURE {
+                continue;
+            }
+            let answered = {
+                let s = self.shared();
+                settled(&s.findings, &s.walk)
+            };
+            let status = self.status();
+            if ran >= LONGEST || answered && !undecided(&status) {
+                return status;
             }
         }
     }
@@ -96,9 +102,20 @@ fn settled(findings: &[Finding], walk: &[Step]) -> bool {
     !waiting && !(clear && walk.iter().any(|s| s.outcome == Outcome::Fired))
 }
 
+/// Whether it says All clear while a Probe answers only sometimes. A few Rounds of random loss
+/// fall on either side of a rule's threshold, so more of them decide it.
+fn undecided(s: &ipc::Status) -> bool {
+    s.findings.iter().all(|f| f.rule.is_none())
+        && s.links
+            .iter()
+            .flat_map(|l| &l.probes)
+            .any(|p| !p.denied && p.loss > 0.0 && p.loss < 1.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ipc::{LinkStatus, ProbeStatus, Status};
     use verdict::{FaultDomain, Severity};
 
     #[test]
@@ -125,5 +142,30 @@ mod tests {
             &[step(Outcome::Fired)]
         ));
         assert!(settled(&[finding(Some(Rule::Offline))], &[]));
+    }
+
+    #[test]
+    fn all_clear_with_some_loss_measures_on() {
+        let status = |rule: Option<&str>, loss, denied| Status {
+            findings: vec![ipc::Finding {
+                rule: rule.map(String::from),
+                ..Default::default()
+            }],
+            links: vec![LinkStatus {
+                probes: vec![ProbeStatus {
+                    loss,
+                    denied,
+                    ..Default::default()
+                }],
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        assert!(undecided(&status(None, 0.2, false)));
+        assert!(!undecided(&status(None, 0.0, false)));
+        // One that never answers, such as IPv6 where there is none, is not loss.
+        assert!(!undecided(&status(None, 1.0, false)));
+        assert!(!undecided(&status(None, 0.2, true)));
+        assert!(!undecided(&status(Some("isp-loss"), 0.2, false)));
     }
 }
