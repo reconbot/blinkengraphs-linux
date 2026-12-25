@@ -6,14 +6,14 @@ license = "MIT"
 publish = false
 
 [dependencies]
-cli = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-config = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-engine = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-meters = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-model = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-probe = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
-verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "856938a866a4a56660835f623f71184b3d225d28" }
+cli = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+config = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+engine = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+meters = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+model = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+probe = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
+verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v1.1.0" }
 
 [profile.release]
 lto = true
