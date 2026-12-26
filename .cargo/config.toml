@@ -1,3 +1,3 @@
 # Read by the shared crates as they build (blinkengraphs-rs ADR 0002). Linux overrides no default.
 [env]
-BLINKENGRAPHS_VERSION = "0.2.0" # x-release-please-version
+BLINKENGRAPHS_VERSION = "0.2.1" # x-release-please-version
