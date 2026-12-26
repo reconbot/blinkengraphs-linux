@@ -146,8 +146,8 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cli"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "config",
  "history",
@@ -170,8 +170,8 @@ dependencies = [
 
 [[package]]
 name = "collect"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "libc",
  "model",
@@ -195,12 +195,12 @@ dependencies = [
 
 [[package]]
 name = "config"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "history",
  "model",
- "palette 1.1.0",
+ "palette 2.0.0",
  "probe",
  "serde",
  "serde_json",
@@ -353,8 +353,8 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "engine"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "collect",
  "config",
@@ -475,8 +475,8 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "history"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "model",
  "records",
@@ -525,8 +525,8 @@ dependencies = [
 
 [[package]]
 name = "ipc"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "model",
  "serde",
@@ -646,8 +646,8 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "meters"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "config",
  "history",
@@ -693,16 +693,16 @@ dependencies = [
 
 [[package]]
 name = "model"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "netdev"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "libc",
 ]
@@ -766,8 +766,8 @@ dependencies = [
 
 [[package]]
 name = "palette"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "model",
  "serde",
@@ -851,8 +851,8 @@ checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
 
 [[package]]
 name = "probe"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "libc",
  "model",
@@ -955,8 +955,8 @@ dependencies = [
 
 [[package]]
 name = "records"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "serde_json",
 ]
@@ -972,12 +972,12 @@ dependencies = [
 
 [[package]]
 name = "render"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "ab_glyph",
  "model",
- "palette 1.1.0",
+ "palette 2.0.0",
  "tiny-skia",
 ]
 
@@ -1484,8 +1484,8 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "verdict"
-version = "1.1.0"
-source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v1.1.0#57c765ecb84e9625b8039a6388319e7501872c23"
+version = "2.0.0"
+source = "git+https://github.com/reconbot/blinkengraphs-rs?tag=v2.0.0#b95dd54e6c0b14095b56a2763a7a855c79235093"
 dependencies = [
  "model",
  "serde",
