@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.1.0...v0.2.0) (2026-12-26)
+
+
+### Features
+
+* latency is p95 of the last 10 s, in the Verdict too ([#6](https://github.com/reconbot/blinkengraphs-linux/issues/6)) ([7fcf846](https://github.com/reconbot/blinkengraphs-linux/commit/7fcf8469ac37e388a9cdc9927774e26ff39c3360))
+
 ## 0.1.0 (2026-12-25)
 
 
