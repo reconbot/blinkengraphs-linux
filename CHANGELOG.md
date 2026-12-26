@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.1...v0.2.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* a Probe that couldn't be sent says why in status ([#10](https://github.com/reconbot/blinkengraphs-linux/issues/10)) ([ee99a71](https://github.com/reconbot/blinkengraphs-linux/commit/ee99a712bb3dcd2945c5357e2613d23e9f88ccbd))
+
 ## [0.2.1](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.0...v0.2.1) (2026-12-26)
 
 
