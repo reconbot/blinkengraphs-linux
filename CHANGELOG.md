@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.0...v0.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* the release writes its version into Cargo.lock ([#8](https://github.com/reconbot/blinkengraphs-linux/issues/8)) ([3c3a036](https://github.com/reconbot/blinkengraphs-linux/commit/3c3a0366c3fa1a5bc677f3560e79b8b3eb4639d1))
+
 ## [0.2.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.1.0...v0.2.0) (2026-12-26)
 
 
