@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.2...v0.2.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* loss on the local network is not blamed on the ISP ([#13](https://github.com/reconbot/blinkengraphs-linux/issues/13)) ([52ca26b](https://github.com/reconbot/blinkengraphs-linux/commit/52ca26b4f098d830a9f66ce4889b3f967bfe1fa2))
+
 ## [0.2.2](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.1...v0.2.2) (2026-12-26)
 
 
