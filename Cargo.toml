@@ -6,14 +6,14 @@ license = "MIT"
 publish = false
 
 [dependencies]
-cli = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-config = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-engine = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-meters = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-model = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-probe = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
-verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.1" }
+cli = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+config = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+engine = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+meters = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+model = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+probe = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
+verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v4.0.2" }
 
 [profile.release]
 lto = true
