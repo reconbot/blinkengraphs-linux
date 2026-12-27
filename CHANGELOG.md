@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.3...v0.2.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* one deadline for a whole reply, and only printable names ([#15](https://github.com/reconbot/blinkengraphs-linux/issues/15)) ([f6cc027](https://github.com/reconbot/blinkengraphs-linux/commit/f6cc0270f53768709581ba4c8a1521e918fa75af))
+
 ## [0.2.3](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.2...v0.2.3) (2026-12-26)
 
 
