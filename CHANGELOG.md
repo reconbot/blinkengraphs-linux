@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.4...v0.2.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* History goes on after damage to its file or a wrong clock ([#17](https://github.com/reconbot/blinkengraphs-linux/issues/17)) ([0e7fdd6](https://github.com/reconbot/blinkengraphs-linux/commit/0e7fdd62dd4aca78aeb78edf844cff67da046e3b))
+
 ## [0.2.4](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.3...v0.2.4) (2026-12-27)
 
 
