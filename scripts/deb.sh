@@ -7,7 +7,7 @@ root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 chmod 755 "$root"
 
-install -Dm755 "$bin" "$root/usr/bin/blinkengraphs"
+install -Dm755 "$bin" "$root/usr/bin/blinken"
 install -Dm644 "$repo/LICENSE" "$root/usr/share/doc/blinkengraphs/copyright"
 install -Dm644 "$repo/packaging/50-blinkengraphs.conf" "$root/usr/lib/sysctl.d/50-blinkengraphs.conf"
 install -Dm755 "$repo/packaging/postinst" "$root/DEBIAN/postinst"

@@ -7,7 +7,7 @@ root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 chmod 755 "$root"
 
-install -Dm755 "$bin" "$root/bin/blinkengraphs"
+install -Dm755 "$bin" "$root/bin/blinken"
 install -Dm644 "$repo/LICENSE" "$root/LICENSE"
 install -Dm755 -t "$root/meta/hooks" "$repo"/packaging/snap-hooks/*
 # Classic, so ping needs no `snap connect` and the hooks can allow it. Base bare: a static binary
@@ -25,7 +25,7 @@ base: bare
 confinement: classic
 grade: stable
 apps:
-  blinkengraphs:
-    command: bin/blinkengraphs
+  blinken:
+    command: bin/blinken
 EOF
 snap pack "$root" --filename="$(basename "$out")" "$(dirname "$out")"

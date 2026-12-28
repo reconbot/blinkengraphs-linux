@@ -1,6 +1,6 @@
 # blinkengraphs for Linux
 
-The `blinkengraphs` command line on Linux. Scope is in `README.md`.
+The `blinken` command line on Linux. Scope is in `README.md`.
 
 The whole command line is reconbot/blinkengraphs-rs's `cli::run`; `Cargo.toml` pins one commit or tag of it, and `src/main.rs` only calls it. A change to a command is a PR there first, then a PR here that moves the pin. This repo holds the packages and the release.
 

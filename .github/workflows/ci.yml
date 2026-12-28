@@ -43,22 +43,23 @@ jobs:
       - name: Install the package and remove it
         run: |
           sudo sysctl -w net.ipv4.ping_group_range="1 0"
-          scripts/deb.sh "target/$TARGET/debug/blinkengraphs" 0.0.0 amd64 /tmp/blinkengraphs.deb
+          scripts/deb.sh "target/$TARGET/debug/blinken" 0.0.0 amd64 /tmp/blinkengraphs.deb
           sudo apt-get install -y /tmp/blinkengraphs.deb
           [ "$(cut -f2 /proc/sys/net/ipv4/ping_group_range)" = 2147483647 ]
-          /usr/bin/blinkengraphs version
+          /usr/bin/blinken version
           sudo apt-get remove -y blinkengraphs
-          [ ! -e /usr/bin/blinkengraphs ]
+          [ ! -e /usr/bin/blinken ]
       - name: Install the snap and remove it
         run: |
           sudo sysctl -w net.ipv4.ping_group_range="1 0"
-          scripts/snap.sh "target/$TARGET/debug/blinkengraphs" 0.0.0 amd64 /tmp/blinkengraphs.snap
+          scripts/snap.sh "target/$TARGET/debug/blinken" 0.0.0 amd64 /tmp/blinkengraphs.snap
           sudo snap install --dangerous --classic /tmp/blinkengraphs.snap
           [ "$(cut -f2 /proc/sys/net/ipv4/ping_group_range)" = 2147483647 ]
-          /snap/bin/blinkengraphs version
+          sudo snap alias blinkengraphs.blinken blinken
+          /snap/bin/blinken version
           sudo snap remove blinkengraphs
           [ ! -e /etc/sysctl.d/50-snap.blinkengraphs.conf ]
       - name: Install the latest release with the script
         run: |
           BINDIR=/tmp/bin sh install.sh
-          /tmp/bin/blinkengraphs version
+          /tmp/bin/blinken version

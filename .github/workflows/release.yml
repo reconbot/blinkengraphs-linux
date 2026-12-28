@@ -58,11 +58,11 @@ jobs:
       - run: cargo build --locked --release --target ${{ matrix.target }}
       - run: |
           mkdir dist
-          cp LICENSE target/${{ matrix.target }}/release/blinkengraphs dist/
-          [ "$(dist/blinkengraphs version)" = "blinkengraphs ${TAG#v}" ]
-          tar -C dist --owner=0 --group=0 -czf "blinkengraphs-${TAG#v}-linux-${{ matrix.arch }}.tar.gz" blinkengraphs LICENSE
-          scripts/deb.sh dist/blinkengraphs "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.deb"
-          scripts/snap.sh dist/blinkengraphs "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.snap"
+          cp LICENSE target/${{ matrix.target }}/release/blinken dist/
+          [ "$(dist/blinken version)" = "blinken ${TAG#v}" ]
+          tar -C dist --owner=0 --group=0 -czf "blinkengraphs-${TAG#v}-linux-${{ matrix.arch }}.tar.gz" blinken LICENSE
+          scripts/deb.sh dist/blinken "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.deb"
+          scripts/snap.sh dist/blinken "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.snap"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: dist-${{ matrix.arch }}
