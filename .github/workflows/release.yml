@@ -84,6 +84,9 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag || needs.release-please.outputs.tag }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: dist-*
@@ -94,6 +97,14 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: dist/*
+      # A failure here leaves the release a draft: published without an index, it would break
+      # `apt update` for everyone (docs/adr/0003).
+      - if: ${{ hashFiles('packaging/blinkengraphs.sources') != '' }}
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y apt-utils
+          scripts/apt-index.sh dist
       # release-please leaves the release a draft, with its tag made, so the files are attached
       # before it shows. A manual run with the tag finishes a draft the same way.
       - run: |

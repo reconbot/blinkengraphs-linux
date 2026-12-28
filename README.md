@@ -17,13 +17,14 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
-**Ubuntu and Debian:** download the `.deb` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest), `amd64` for Intel and AMD or `arm64` for Arm, then install it from the folder it is in:
+**Ubuntu 22.04, Debian 12 and later:** `apt upgrade` then keeps it up to date.
 
 ```sh
-sudo apt install ./blinkengraphs_*.deb
+sudo curl -fsSLo /etc/apt/sources.list.d/blinkengraphs.sources https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/packaging/blinkengraphs.sources
+sudo apt update && sudo apt install blinkengraphs
 ```
 
-It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't.
+It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't. Each [release](https://github.com/reconbot/blinkengraphs-linux/releases/latest) has the `.deb` files too.
 
 **Any distribution:** this puts the program in `~/.local/bin`, or in `/usr/local/bin` as root. Run it again to update.
 
