@@ -17,8 +17,6 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
-apt, the `.deb` and the `.snap` start with version 0.3.0, which is not out yet. Until then, use the script or the `.tar.gz`.
-
 **Ubuntu 22.04, Debian 12 and later:** `apt upgrade` then keeps it up to date.
 
 ```sh
