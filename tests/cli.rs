@@ -2,7 +2,7 @@
 use std::process::{Command, Output};
 
 fn run(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_blinkengraphs"))
+    Command::new(env!("CARGO_BIN_EXE_blinken"))
         .args(args)
         .output()
         .unwrap()
@@ -14,7 +14,7 @@ fn it_names_this_package_s_version() {
     let out = run(&["version"]);
     assert_eq!(
         String::from_utf8_lossy(&out.stdout),
-        format!("blinkengraphs {}\n", env!("CARGO_PKG_VERSION"))
+        format!("blinken {}\n", env!("CARGO_PKG_VERSION"))
     );
 }
 

@@ -1,4 +1,4 @@
-//! `blinkengraphs`: the command line. What it does is blinkengraphs-rs's `cli`.
+//! `blinken`: the command line. What it does is blinkengraphs-rs's `cli`.
 
 use std::process::ExitCode;
 

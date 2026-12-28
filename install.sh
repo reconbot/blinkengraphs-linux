@@ -27,14 +27,21 @@ main() {
     trap 'rm -rf "$tmp"' EXIT
     curl -fsSL -o "$tmp/blinkengraphs.tar.gz" "$releases/download/v$version/blinkengraphs-$version-linux-$arch.tar.gz" ||
         fail "can't download version $version"
-    tar -xzf "$tmp/blinkengraphs.tar.gz" -C "$tmp" blinkengraphs
+    tar -xzf "$tmp/blinkengraphs.tar.gz" -C "$tmp"
+    # Through 0.5.0 the program was called blinkengraphs.
+    [ -e "$tmp/blinken" ] || mv "$tmp/blinkengraphs" "$tmp/blinken"
     mkdir -p "$bindir"
-    install -m 755 "$tmp/blinkengraphs" "$bindir/blinkengraphs"
-    echo "Installed blinkengraphs $version in $bindir"
+    install -m 755 "$tmp/blinken" "$bindir/blinken"
+    echo "Installed blinken $version in $bindir"
+    # An earlier run of this script put it there under that name.
+    if [ -f "$bindir/blinkengraphs" ]; then
+        rm -f "$bindir/blinkengraphs"
+        echo "Removed $bindir/blinkengraphs, its old name"
+    fi
 
     case ":$PATH:" in
         *":$bindir:"*) ;;
-        *) echo "$bindir isn't on your PATH. Add it, or run $bindir/blinkengraphs" ;;
+        *) echo "$bindir isn't on your PATH. Add it, or run $bindir/blinken" ;;
     esac
     # The kernel's default, 1 0, allows nobody.
     if [ "$(cut -f1 /proc/sys/net/ipv4/ping_group_range 2>/dev/null)" = 1 ]; then
