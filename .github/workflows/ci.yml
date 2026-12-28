@@ -38,3 +38,18 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets --target "$TARGET" -- -D warnings
       - run: cargo test --locked --target "$TARGET"
+      - run: shellcheck install.sh scripts/*.sh packaging/postinst
+      # The runner blocks ping first, so the package has to be what allows it.
+      - name: Install the package and remove it
+        run: |
+          sudo sysctl -w net.ipv4.ping_group_range="1 0"
+          scripts/deb.sh "target/$TARGET/debug/blinkengraphs" 0.0.0 amd64 /tmp/blinkengraphs.deb
+          sudo apt-get install -y /tmp/blinkengraphs.deb
+          [ "$(cut -f2 /proc/sys/net/ipv4/ping_group_range)" = 2147483647 ]
+          /usr/bin/blinkengraphs version
+          sudo apt-get remove -y blinkengraphs
+          [ ! -e /usr/bin/blinkengraphs ]
+      - name: Install the latest release with the script
+        run: |
+          BINDIR=/tmp/bin sh install.sh
+          /tmp/bin/blinkengraphs version
