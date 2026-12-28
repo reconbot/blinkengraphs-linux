@@ -38,7 +38,7 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets --target "$TARGET" -- -D warnings
       - run: cargo test --locked --target "$TARGET"
-      - run: shellcheck install.sh scripts/*.sh packaging/postinst
+      - run: shellcheck install.sh scripts/*.sh packaging/postinst packaging/snap-hooks/*
       # The runner blocks ping first, so the package has to be what allows it.
       - name: Install the package and remove it
         run: |
@@ -49,6 +49,15 @@ jobs:
           /usr/bin/blinkengraphs version
           sudo apt-get remove -y blinkengraphs
           [ ! -e /usr/bin/blinkengraphs ]
+      - name: Install the snap and remove it
+        run: |
+          sudo sysctl -w net.ipv4.ping_group_range="1 0"
+          scripts/snap.sh "target/$TARGET/debug/blinkengraphs" 0.0.0 amd64 /tmp/blinkengraphs.snap
+          sudo snap install --dangerous --classic /tmp/blinkengraphs.snap
+          [ "$(cut -f2 /proc/sys/net/ipv4/ping_group_range)" = 2147483647 ]
+          /snap/bin/blinkengraphs version
+          sudo snap remove blinkengraphs
+          [ ! -e /etc/sysctl.d/50-snap.blinkengraphs.conf ]
       - name: Install the latest release with the script
         run: |
           BINDIR=/tmp/bin sh install.sh

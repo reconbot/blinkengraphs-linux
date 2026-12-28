@@ -1,0 +1,8 @@
+#!/bin/sh
+# Allows ping, as the .deb does (docs/adr/0002). An administrator's later file in /etc/sysctl.d wins.
+set -e
+conf=/etc/sysctl.d/50-snap.blinkengraphs.conf
+echo '-net.ipv4.ping_group_range = 0 2147483647' > "$conf"
+if [ -d /run/systemd/system ]; then
+    /usr/lib/systemd/systemd-sysctl --prefix=/net/ipv4/ping_group_range || true
+fi

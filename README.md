@@ -17,14 +17,13 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
-**Ubuntu 22.04, Debian 12 and later:** `apt upgrade` then keeps it up to date.
+**Ubuntu and Debian:** download the `.deb` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest), `amd64` for Intel and AMD or `arm64` for Arm, then install it from the folder it is in:
 
 ```sh
-sudo curl -fsSLo /etc/apt/sources.list.d/blinkengraphs.sources https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/packaging/blinkengraphs.sources
-sudo apt update && sudo apt install blinkengraphs
+sudo apt install ./blinkengraphs_*.deb
 ```
 
-It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't. Each [release](https://github.com/reconbot/blinkengraphs-linux/releases/latest) has the `.deb` files too.
+It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't.
 
 **Any distribution:** this puts the program in `~/.local/bin`, or in `/usr/local/bin` as root. Run it again to update.
 
@@ -32,9 +31,15 @@ It also lets every user on the computer send pings, which Ubuntu before 25.04 do
 curl -fsSL https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/install.sh | sh
 ```
 
+**Snap:** download the `.snap` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest). It isn't in the Snap Store, so it doesn't update itself, and snapd asks for `--dangerous` because the store didn't sign it. It has the same access as any program you install.
+
+```sh
+sudo snap install --dangerous --classic ./blinkengraphs_*.snap
+```
+
 **By hand:** the release's `.tar.gz` holds one static program that runs from anywhere.
 
-`gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built a file. [ADR 0002](docs/adr/0002-packages.md) says why there is no Flatpak or Snap.
+`gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built a file. [ADR 0002](docs/adr/0002-packages.md) says why there is no Flatpak.
 
 ## Commands
 

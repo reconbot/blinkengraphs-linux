@@ -62,6 +62,7 @@ jobs:
           [ "$(dist/blinkengraphs version)" = "blinkengraphs ${TAG#v}" ]
           tar -C dist --owner=0 --group=0 -czf "blinkengraphs-${TAG#v}-linux-${{ matrix.arch }}.tar.gz" blinkengraphs LICENSE
           scripts/deb.sh dist/blinkengraphs "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.deb"
+          scripts/snap.sh dist/blinkengraphs "${TAG#v}" ${{ matrix.deb }} "blinkengraphs_${TAG#v}_${{ matrix.deb }}.snap"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: dist-${{ matrix.arch }}
@@ -69,6 +70,7 @@ jobs:
           path: |
             blinkengraphs-*.tar.gz
             blinkengraphs_*.deb
+            blinkengraphs_*.snap
 
   publish:
     needs: [release-please, build]
