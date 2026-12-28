@@ -19,19 +19,17 @@ fn it_names_this_package_s_version() {
 }
 
 #[test]
-fn a_bad_command_line_shows_the_usage() {
-    for args in [&["frobnicate"][..], &["watch", "--every", "0"], &["set"]] {
+fn a_mistake_is_told_from_an_answer() {
+    for (args, says) in [
+        (&["frobnicate"][..], "unknown command frobnicate"),
+        (&["status"], "use `check`"),
+        (&["domain"], "domain needs a target"),
+    ] {
         let out = run(args);
         assert_eq!(out.status.code(), Some(2), "{args:?}");
-        assert!(String::from_utf8_lossy(&out.stderr).contains("usage: blinkengraphs"));
+        assert!(out.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&out.stderr).contains(says));
     }
-}
-
-#[test]
-fn commands_for_a_background_app_say_there_is_none() {
-    for word in ["start", "restart", "quit"] {
-        let out = run(&[word]);
-        assert_eq!(out.status.code(), Some(1), "{word}");
-        assert!(String::from_utf8_lossy(&out.stderr).contains("no background app"));
-    }
+    let help = run(&[]);
+    assert!(help.status.success() && help.stderr.is_empty());
 }
