@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.5...v0.3.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* the ten commands of the one command line ([#27](https://github.com/reconbot/blinkengraphs-linux/issues/27))
+
+### Features
+
+* an IP version this network lacks isn't loss ([#28](https://github.com/reconbot/blinkengraphs-linux/issues/28)) ([24813e3](https://github.com/reconbot/blinkengraphs-linux/commit/24813e3ba018c3c8293d5c7cefa448ecde81a567))
+* apt repository for Ubuntu and Debian ([#25](https://github.com/reconbot/blinkengraphs-linux/issues/25)) ([282fd0b](https://github.com/reconbot/blinkengraphs-linux/commit/282fd0bc5e4de82858f565bc25c8724f3adc14f8))
+* blinkengraphs-rs 5.0.0 ([#23](https://github.com/reconbot/blinkengraphs-linux/issues/23)) ([fe21c93](https://github.com/reconbot/blinkengraphs-linux/commit/fe21c93143fdc21e80fed75841962b21fc7773a0))
+* Debian package and install script ([#20](https://github.com/reconbot/blinkengraphs-linux/issues/20)) ([90bf8a4](https://github.com/reconbot/blinkengraphs-linux/commit/90bf8a47fc0f72f9c60b33843f85c7facc8586ea))
+* snap file on each release, and apt signing ([#21](https://github.com/reconbot/blinkengraphs-linux/issues/21)) ([3f5f45d](https://github.com/reconbot/blinkengraphs-linux/commit/3f5f45dbebdb87f69d58be40ba1ecaeba022c871))
+* the ten commands of the one command line ([#27](https://github.com/reconbot/blinkengraphs-linux/issues/27)) ([25aefaf](https://github.com/reconbot/blinkengraphs-linux/commit/25aefafdc445fc179b70d8471d53263f17d3b2ed))
+
 ## [0.2.5](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.4...v0.2.5) (2026-12-27)
 
 
