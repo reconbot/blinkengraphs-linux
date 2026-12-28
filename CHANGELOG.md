@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.4.0...v0.5.0) (2026-12-28)
+
+
+### Features
+
+* `domain` shows public contacts, and provider loss is counted in pings ([#32](https://github.com/reconbot/blinkengraphs-linux/issues/32)) ([9812bd1](https://github.com/reconbot/blinkengraphs-linux/commit/9812bd1e1782ff055d481d33e2e80e387f00cc2a))
+
 ## [0.4.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.3.0...v0.4.0) (2026-12-28)
 
 
