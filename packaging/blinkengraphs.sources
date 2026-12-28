@@ -1,0 +1,13 @@
+Types: deb
+URIs: https://github.com/reconbot/blinkengraphs-linux/releases/latest/download/
+Suites: ./
+Signed-By:
+ -----BEGIN PGP PUBLIC KEY BLOCK-----
+ .
+ mDMEazKkpxYJKwYBBAHaRw8BAQdAP5DLOFzFK10BX864PyFfmW88PlXO6jA+6dVM
+ scxICga0HGJsaW5rZW5ncmFwaHMgYXB0IHJlcG9zaXRvcnmIkwQTFgoAOxYhBOCv
+ zkx/58XKQpGqejOwK8Z5P+xNBQJrMqSnAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMB
+ Ah4HAheAAAoJEDOwK8Z5P+xNhlIA/jD12nWGED4ng5SiTZLHEbzO7XEsGqbKEp5p
+ osxAxzTYAQCQTjfyyeqbtZaroiLronTEFaAaHo4aIJ4UixSIGiIrCg==
+ =JKlY
+ -----END PGP PUBLIC KEY BLOCK-----

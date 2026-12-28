@@ -17,15 +17,16 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
-The `.deb` and `.snap` files start with version 0.3.0, which is not out yet. Until then, use the script or the `.tar.gz`.
+apt, the `.deb` and the `.snap` start with version 0.3.0, which is not out yet. Until then, use the script or the `.tar.gz`.
 
-**Ubuntu and Debian:** download the `.deb` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest), `amd64` for Intel and AMD or `arm64` for Arm, then install it from the folder it is in:
+**Ubuntu 22.04, Debian 12 and later:** `apt upgrade` then keeps it up to date.
 
 ```sh
-sudo apt install ./blinkengraphs_*.deb
+sudo curl -fsSLo /etc/apt/sources.list.d/blinkengraphs.sources https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/packaging/blinkengraphs.sources
+sudo apt update && sudo apt install blinkengraphs
 ```
 
-It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't.
+It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't. The [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest) has the `.deb` files too, for a computer you'd rather update by hand.
 
 **Any distribution:** this puts the program in `~/.local/bin`, or in `/usr/local/bin` as root. Run it again to update.
 
@@ -77,6 +78,7 @@ Needs [Rust](https://rustup.rs) and a C compiler.
 | [blinkengraphs-linux](https://github.com/reconbot/blinkengraphs-linux) | Linux command line (Rust) |
 | [blinkengraphs-mac](https://github.com/reconbot/blinkengraphs-mac) | macOS menu bar app and command line (Swift) |
 | [blinkengraphs-ios](https://github.com/reconbot/blinkengraphs-ios) | iPhone, iPad and Apple TV app (Swift) |
+| [blinkengraphs-android](https://github.com/reconbot/blinkengraphs-android) | Android app (Kotlin) |
 | [blinkengraphs-kit](https://github.com/reconbot/blinkengraphs-kit) | Swift package the Apple apps share |
 | [blinkengraphs-rs](https://github.com/reconbot/blinkengraphs-rs) | Rust crates the Windows and Linux programs share |
 
