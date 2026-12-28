@@ -17,15 +17,23 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
-Download the file for your computer from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest): `linux-x64` for Intel and AMD, `linux-arm64` for Arm. Then:
+**Ubuntu and Debian:** download the `.deb` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest), `amd64` for Intel and AMD or `arm64` for Arm, then install it from the folder it is in:
 
 ```sh
-tar -xzf blinkengraphs-*-linux-*.tar.gz
-sudo install blinkengraphs /usr/local/bin/
-blinkengraphs status
+sudo apt install ./blinkengraphs_*.deb
 ```
 
-If it says Linux doesn't let you ping, run the `sysctl` command it names. `gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built the file.
+It also lets every user on the computer send pings, which Ubuntu before 25.04 doesn't.
+
+**Any distribution:** this puts the program in `~/.local/bin`, or in `/usr/local/bin` as root. Run it again to update.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/install.sh | sh
+```
+
+**By hand:** the release's `.tar.gz` holds one static program that runs from anywhere.
+
+`gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built a file. [ADR 0002](docs/adr/0002-packages.md) says why there is no Flatpak or Snap.
 
 ## Commands
 
