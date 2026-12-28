@@ -17,6 +17,8 @@ Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizar
 
 ## Install
 
+The `.deb` and `.snap` files start with version 0.3.0, which is not out yet. Until then, use the script or the `.tar.gz`.
+
 **Ubuntu and Debian:** download the `.deb` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest), `amd64` for Intel and AMD or `arm64` for Arm, then install it from the folder it is in:
 
 ```sh
