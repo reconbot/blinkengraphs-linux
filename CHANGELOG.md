@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.3.0...v0.4.0) (2026-12-28)
+
+
+### Features
+
+* `domain` lists the hostnames that public certificates name ([#30](https://github.com/reconbot/blinkengraphs-linux/issues/30)) ([23ce7ae](https://github.com/reconbot/blinkengraphs-linux/commit/23ce7ae5bf505b7e6f2c89d274bf997f9ef73f8a))
+
 ## [0.3.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.2.5...v0.3.0) (2026-12-28)
 
 
