@@ -1,0 +1,2 @@
+#!/bin/sh
+rm -f /etc/sysctl.d/50-snap.blinkengraphs.conf

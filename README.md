@@ -31,9 +31,15 @@ It also lets every user on the computer send pings, which Ubuntu before 25.04 do
 curl -fsSL https://raw.githubusercontent.com/reconbot/blinkengraphs-linux/main/install.sh | sh
 ```
 
+**Snap:** download the `.snap` from the [latest release](https://github.com/reconbot/blinkengraphs-linux/releases/latest). It isn't in the Snap Store, so it doesn't update itself, and snapd asks for `--dangerous` because the store didn't sign it. It has the same access as any program you install.
+
+```sh
+sudo snap install --dangerous --classic ./blinkengraphs_*.snap
+```
+
 **By hand:** the release's `.tar.gz` holds one static program that runs from anywhere.
 
-`gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built a file. [ADR 0002](docs/adr/0002-packages.md) says why there is no Flatpak or Snap.
+`gh attestation verify <file> -R reconbot/blinkengraphs-linux` confirms this repository's workflow built a file. [ADR 0002](docs/adr/0002-packages.md) says why there is no Flatpak.
 
 ## Commands
 
