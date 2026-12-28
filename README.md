@@ -6,11 +6,11 @@
 
 <p align="center"><a href="https://github.com/reconbot/blinkengraphs-linux/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="#commands">Commands</a> · <a href="https://github.com/reconbot/blinkengraphs#download">Windows, Mac, iPhone and Apple TV</a></p>
 
-A command line that measures CPU, memory, network, disk and latency, then says in plain words where the trouble is.
+A command line that measures your connection for a few seconds, then says in plain words where the trouble is: your router, your provider, or the site you asked about.
 
-- **An answer, not just numbers.** The verdict compares checks of your router and the internet to tell local trouble from your provider's.
-- **One file, no root.** A static program for any distribution, with nothing left running.
-- **`probe`** draws live latency in the terminal, with every router on the way.
+- **An answer, not just numbers.** It compares checks of your router, the internet and the site itself.
+- **More than ping.** It says who runs a domain and whether it is in order, whether its email works, what a host runs, and how fast your connection is.
+- **One file, no root.** A static program for any distribution, with nothing left running and no settings to keep.
 - **Private.** No account and no telemetry.
 
 Inspired by [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizard.nl/mtr/).
@@ -46,15 +46,20 @@ sudo snap install --dangerous --classic ./blinkengraphs_*.snap
 
 ## Commands
 
-| Command | Does |
-|---|---|
-| `blinkengraphs status` | measure for about 10 seconds, then the verdict and every readout; `--json` for scripts |
-| `blinkengraphs watch` | the same, kept up to date until Ctrl+C; `--every S`, `--json` (one object per line) |
-| `blinkengraphs probe [URL ...]` | a live round-trip graph above the hops to each Probe. A Probe is `icmp://host`, `tcp://host:port`, `dns://host`, `http(s)://…` or `trace://host`; a bare host or `gateway` is ICMP; `?via=eth0` sends it out that adapter. `--log FILE` keeps a log |
-| `blinkengraphs get [KEY]` | every setting, or the ones named |
-| `blinkengraphs set --KEY=VALUE` | change settings, in `~/.config/blinkengraphs/config.toml`; `--reset=KEY` restores a default |
+`blinkengraphs example.com` checks one site. A target is a name, an address, `host:port` or a pasted link; `gateway` is your router.
 
-It keeps no History yet: [ADR 0001](docs/adr/0001-the-command-line-measures-as-it-runs.md).
+| Command | Answers |
+|---|---|
+| `blinkengraphs check [target]` | Is it my network or the target? Measures for 8 to 20 seconds; `--every S` keeps going |
+| `blinkengraphs ping [target]` | How long do pings take? A live graph |
+| `blinkengraphs trace [target]` | Which routers are on the way? A live table |
+| `blinkengraphs domain <target>` | Who runs it, and is the domain in order? Registration, name servers, DNSSEC, certificate, records |
+| `blinkengraphs email <target>` | Does its email work? Mail servers, SPF, DMARC, DKIM, encryption, brand logo |
+| `blinkengraphs services <target>` | What does it run? Tries common ports, so check only a host you may test |
+| `blinkengraphs speed` | Is the connection fast enough? Uses up to 300 MB with Cloudflare |
+| `blinkengraphs probe [URL ...]` | A live graph and hop table of any number of Probes: `icmp://host`, `tcp://host:port`, `dns://host`, `https://…` |
+
+`blinkengraphs help <command>` lists a command's options. `--json` prints records for a script, and `--fail-on warn` or `bad` makes a fault the exit code 3. The [spec](https://github.com/reconbot/blinkengraphs/blob/main/rules/cli.md) has every record and rule.
 
 ## Build
 

@@ -6,14 +6,7 @@ license = "MIT"
 publish = false
 
 [dependencies]
-cli = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-config = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-engine = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-ipc = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-meters = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-model = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-probe = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
-verdict = { git = "https://github.com/reconbot/blinkengraphs-rs", tag = "v5.0.0" }
+cli = { git = "https://github.com/reconbot/blinkengraphs-rs", rev = "7f77a8cd368accb7c52fda085f984c40a60b8b46" }
 
 [profile.release]
 lto = true

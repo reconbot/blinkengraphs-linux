@@ -2,7 +2,7 @@
 
 The `blinkengraphs` command line on Linux. Scope is in `README.md`.
 
-The rules, History, the engine, the Probe sockets, the counters and most commands are reconbot/blinkengraphs-rs; `Cargo.toml` pins one commit or tag of it for every crate. A change to those is a PR there first, then a PR here that moves the pin. This repo holds only what Linux does by itself: measuring with no background app (`src/measure.rs`, ADR 0001), the help text, and the release.
+The whole command line is reconbot/blinkengraphs-rs's `cli::run`; `Cargo.toml` pins one commit or tag of it, and `src/main.rs` only calls it. A change to a command is a PR there first, then a PR here that moves the pin. This repo holds the packages and the release.
 
 The spec repo, reconbot/blinkengraphs, is the authority. blinkengraphs-rs pins its release and runs its vectors. A departure for Linux's normal use ([spec ADR 0002](https://github.com/reconbot/blinkengraphs/blob/main/docs/adr/0002-platforms-may-depart-for-their-normal-use.md)) is an ADR here. A default Linux overrides goes in `defaults.override.json`, named in `.cargo/config.toml` (blinkengraphs-rs ADR 0002); there is none yet.
 
