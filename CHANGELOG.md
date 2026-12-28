@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.5.0...v1.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* the program is `blinken`, no longer `blinkengraphs`. The apt package keeps its name, and an upgrade swaps the command.
+
+### Features
+
+* the command is called blinken ([#34](https://github.com/reconbot/blinkengraphs-linux/issues/34)) ([9ee8d59](https://github.com/reconbot/blinkengraphs-linux/commit/9ee8d5924e2486f9f3053712fef1d4bc74ddd3ba))
+
+
+### Performance Improvements
+
+* the command line leaves SQLite out ([#36](https://github.com/reconbot/blinkengraphs-linux/issues/36)) ([e775c14](https://github.com/reconbot/blinkengraphs-linux/commit/e775c14cb258a676292fdb18e8464815bb19d148))
+
 ## [0.5.0](https://github.com/reconbot/blinkengraphs-linux/compare/v0.4.0...v0.5.0) (2026-12-28)
 
 
